@@ -1,0 +1,45 @@
+<!-- Страница информации о конференции -->
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ conference.name }}</h1>
+
+<p><b>Тематика:</b> {{ conference.topic }}</p>
+
+<p><b>Место:</b> {{ conference.location }}</p>
+
+<p><b>Дата начала:</b> {{ conference.start_date }}</p>
+
+<p><b>Дата окончания:</b> {{ conference.end_date }}</p>
+
+<p><b>Описание:</b> {{ conference.description }}</p>
+
+<p><b>Описание места:</b> {{ conference.location_description }}</p>
+
+<p><b>Условия участия:</b> {{ conference.participation_terms }}</p>
+
+<a href="/conference/{{ conference.id }}/register/">
+    Зарегистрироваться для выступления
+</a>
+
+<a href="{% url 'add_review' conference.id %}">
+    Написать отзыв
+</a>
+
+<h2>Отзывы</h2>
+
+{% for review in conference.review_set.all %}
+
+<p>
+<b>{{ review.user.username }}</b>
+(рейтинг: {{ review.rating }})
+<br>
+{{ review.text }}
+<br>
+{{ review.date }}
+</p>
+
+<hr>
+
+{% endfor %}
+{% endblock %}

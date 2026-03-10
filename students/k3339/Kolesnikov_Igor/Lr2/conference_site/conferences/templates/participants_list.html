@@ -1,0 +1,28 @@
+<!-- Таблица участников конференций -->
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Участники конференций</h1>
+
+<table border="1">
+
+<tr>
+    <th>Конференция</th>
+    <th>Пользователь</th>
+    <th>Тема выступления</th>
+    <th>Результат</th>
+</tr>
+
+{% for reg in registrations %}
+
+<tr>
+    <td>{{ reg.conference.name }}</td>
+    <td>{{ reg.user.username }}</td>
+    <td>{{ reg.presentation_topic }}</td>
+    <td>{{ reg.recommended }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+{% endblock %}

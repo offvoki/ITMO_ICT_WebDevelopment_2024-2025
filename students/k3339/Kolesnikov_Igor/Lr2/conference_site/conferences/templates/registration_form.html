@@ -1,0 +1,10 @@
+<!-- Форма регистрации на выступление -->
+
+<h2>Регистрация на выступление</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Отправить</button>
+</form>

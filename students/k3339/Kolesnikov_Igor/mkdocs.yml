@@ -1,0 +1,46 @@
+site_name: "Отчёты по Web-программированию — Колесников Игорь К3339"
+site_description: "Отчёты по лабораторным работам по веб-программированию"
+site_author: "Колесников Игорь"
+nav:
+  - Главная: index.md
+  - "ЛР1 Socket/HTTP":
+      - "Задание 1": lr1/task1.md
+      - "Задание 2": lr1/task2.md
+      - "Задание 3": lr1/task3.md
+      - "Задание 4": lr1/task4.md
+      - "Задание 5": lr1/task5.md
+  - "ЛР2 Django": lr2/index.md
+  - "ЛР3 Backend": lr3/index.md
+  - "ЛР4 Frontend": lr4/index.md
+theme:
+  name: material
+  language: ru
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep purple
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.emoji
+  - pymdownx.tasklist
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+plugins:
+  - search
+extra:
+  social:
+    - icon: material/github
+      link: https://github.com/

@@ -1,0 +1,42 @@
+<!-- Страница со списком конференций -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Поиск конференций -->
+<form method="get">
+    <input type="text" name="q" placeholder="Поиск конференций" value="{{ query }}">
+    <button type="submit">Поиск</button>
+</form>
+
+<h1>Конференции</h1>
+
+<ul>
+{% for conference in page_obj %}
+    <li>
+        <a href="{% url 'conference_detail' conference.id %}">
+            {{ conference.name }}
+        </a>
+    </li>
+{% endfor %}
+</ul>
+
+<div>
+
+{% if page_obj.has_previous %}
+<a href="?q={{ query }}&page=1">Первая</a>
+<a href="?q={{ query }}&page={{ page_obj.previous_page_number }}">Назад</a>
+{% endif %}
+
+<span>
+Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+</span>
+
+{% if page_obj.has_next %}
+<a href="?q={{ query }}&page={{ page_obj.next_page_number }}">Вперёд</a>
+<a href="?q={{ query }}&page={{ page_obj.paginator.num_pages }}">Последняя</a>
+{% endif %}
+
+</div>
+
+{% endblock %}
